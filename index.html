@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WORLD NEWS 24 - Hindi and English news from India and around the world.">
+  <title>WORLD NEWS 24 | Latest News</title>
+  <style>
+    :root{--navy:#101d36;--blue:#174ea6;--red:#d62828;--ink:#172033;--muted:#64748b;--paper:#f4f6fa;--line:#e4e9f1}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+    a{color:inherit;text-decoration:none}.topline{background:#0b1427;color:#dbe5f7;font-size:13px;padding:7px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .brand{font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:.4px}.brand span{color:#ffcc4d}.tagline{font-size:12px;color:#c5d2e8}
+    .header-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer}.lang{background:#fff;color:var(--navy)}.subscribe{background:var(--red);color:white}
+    nav{background:#18345f;color:white;padding:0 5%;display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+    nav button{background:transparent;border:0;color:white;padding:13px 14px;cursor:pointer;font-weight:700}nav button:hover,nav button.active{background:#2b528b}
+    .ticker{background:#fff;display:flex;align-items:center;gap:12px;padding:10px 5%;border-bottom:1px solid var(--line);overflow:hidden}.ticker b{background:var(--red);color:white;padding:4px 9px;border-radius:4px;font-size:12px;white-space:nowrap}.ticker span{font-size:14px;font-weight:600}
+    main{max-width:1200px;margin:25px auto;padding:0 18px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 14px;gap:12px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+    .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.hero-main,.hero-side{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 15px #14213b0d}.hero-main{min-height:300px;display:flex;flex-direction:column;justify-content:end;padding:26px;color:white;background:linear-gradient(0deg,#071326e8,#07132605),url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80') center/cover}
+    .eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#ffcf57}.hero-main h1{font-size:clamp(25px,4vw,39px);line-height:1.15;margin:8px 0}.hero-main p{margin:0;color:#e5edf8;max-width:650px}.hero-side{display:grid;grid-template-rows:1fr 1fr}.side-story{padding:22px;background:#fff}.side-story+ .side-story{border-top:1px solid var(--line)}.side-story h3{margin:7px 0;font-size:19px}.meta{font-size:12px;color:var(--muted)}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:210px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:white}.filter-note{font-size:13px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden;transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #14213b12}.thumb{height:170px;background:#dce5f1;display:flex;align-items:center;justify-content:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.card-body{padding:15px}.category{font-size:11px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.7px}.card h3{margin:7px 0;font-size:18px;line-height:1.3}.card p{font-size:14px;color:#526078;margin:0 0 12px}.read{display:inline-block;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer}
+    .empty{background:white;border-radius:10px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}.notice{margin:22px 0;padding:14px 16px;border-left:4px solid #e5a000;background:#fff8e6;color:#664d03;border-radius:5px;font-size:13px}
+    footer{background:#0b1427;color:#dbe5f7;padding:30px 5%;margin-top:45px}.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner p{color:#aab8cf;font-size:13px;max-width:600px}
+    .modal{position:fixed;inset:0;background:#071326b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modal-box{background:white;border-radius:12px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:25px}.modal-box h2{margin-top:8px}.close{float:right;border:0;background:#eef2f7;border-radius:6px;padding:7px 11px;cursor:pointer}
+    @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-main{min-height:260px}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){.grid{grid-template-columns:1fr}.topline{font-size:11px}.hero-main{padding:20px}.header-actions{width:100%}.header-actions button{flex:1}}
+  </style>
+</head>
+<body>
+  <div class="topline"><span id="dateLine">Your trusted news destination</span><span>India • World • Breaking Updates</span></div>
+  <header>
+    <div><div class="brand">🌍 WORLD NEWS <span>24</span></div><div class="tagline" data-en="Your world, your news" data-hi="आपकी दुनिया, आपकी खबर">Your world, your news</div></div>
+    <div class="header-actions"><button class="btn lang" id="langBtn">हिन्दी</button><button class="btn subscribe" onclick="document.getElementById('newsletter').scrollIntoView({behavior:'smooth'})" data-en="Stay Updated" data-hi="अपडेट रहें">Stay Updated</button></div>
+  </header>
+  <nav id="nav">
+    <button class="active" data-cat="All" data-en="Home" data-hi="होम">Home</button>
+    <button data-cat="India" data-en="India" data-hi="भारत">India</button>
+    <button data-cat="World" data-en="World" data-hi="दुनिया">World</button>
+    <button data-cat="Business" data-en="Business" data-hi="बिज़नेस">Business</button>
+    <button data-cat="Technology" data-en="Technology" data-hi="टेक्नोलॉजी">Technology</button>
+    <button data-cat="Sports" data-en="Sports" data-hi="खेल">Sports</button>
+    <button data-cat="Entertainment" data-en="Entertainment" data-hi="मनोरंजन">Entertainment</button>
+  </nav>
+  <div class="ticker"><b data-en="NEWS DESK" data-hi="न्यूज़ डेस्क">NEWS DESK</b><span id="tickerText">Welcome to WORLD NEWS 24 — add verified headlines in the news list below.</span></div>
+  <main>
+    <section class="hero">
+      <article class="hero-main">
+        <div class="eyebrow" data-en="Top Story • Demo" data-hi="मुख्य खबर • डेमो">Top Story • Demo</div>
+        <h1 data-en="Stay informed about the stories shaping our world" data-hi="दुनिया की बड़ी खबरों से हमेशा अपडेट रहें">Stay informed about the stories shaping our world</h1>
+        <p data-en="Read news from India and around the world in Hindi and English." data-hi="भारत और दुनिया की खबरें हिंदी और अंग्रेज़ी में पढ़ें।">Read news from India and around the world in Hindi and English.</p>
+      </article>
+      <div class="hero-side">
+        <div class="side-story"><div class="category" data-en="Our Mission" data-hi="हमारा उद्देश्य">Our Mission</div><h3 data-en="News that is clear, useful and responsible" data-hi="स्पष्ट, उपयोगी और जिम्मेदार खबरें">News that is clear, useful and responsible</h3><div class="meta" data-en="Check sources before publishing" data-hi="प्रकाशित करने से पहले स्रोत जांचें">Check sources before publishing</div></div>
+        <div class="side-story"><div class="category" data-en="Bilingual News" data-hi="दो भाषाओं में खबरें">Bilingual News</div><h3 data-en="Choose English or Hindi anytime" data-hi="कभी भी हिंदी या अंग्रेज़ी चुनें">Choose English or Hindi anytime</h3><div class="meta" data-en="Use the language button above" data-hi="ऊपर दिए भाषा बटन का उपयोग करें">Use the language button above</div></div>
+      </div>
+    </section>
+
+    <div class="section-head"><div><h2 data-en="Latest & Trending" data-hi="ताज़ा और ट्रेंडिंग खबरें">Latest & Trending</h2><p data-en="Sample stories — replace these with verified news before publishing." data-hi="ये नमूना खबरें हैं — प्रकाशित करने से पहले सत्यापित खबरें डालें।">Sample stories — replace these with verified news before publishing.</p></div></div>
+    <div class="toolbar"><input class="search" id="search" type="search" placeholder="Search news / खबर खोजें"><span class="filter-note" id="count"></span></div>
+    <section class="grid" id="newsGrid"></section>
+    <div class="notice"><strong data-en="Editorial reminder:" data-hi="संपादकीय ध्यान दें:">Editorial reminder:</strong> <span data-en="The cards below are sample/demo content, not live headlines. Verify facts, dates and original sources. Do not copy full articles or photos without permission." data-hi="नीचे दी गई खबरें केवल नमूना हैं, लाइव खबरें नहीं। तथ्य, तारीख और मूल स्रोत जांचें। बिना अनुमति पूरी खबर या फोटो कॉपी न करें।">The cards below are sample/demo content, not live headlines. Verify facts, dates and original sources. Do not copy full articles or photos without permission.</span></div>
+    <section id="newsletter" class="side-story" style="border-radius:10px">
+      <h2 data-en="Stay connected" data-hi="हमसे जुड़े रहें">Stay connected</h2>
+      <p data-en="Add your official email and social links here when ready." data-hi="तैयार होने पर अपना आधिकारिक ईमेल और सोशल मीडिया लिंक यहां जोड़ें।">Add your official email and social links here when ready.</p>
+      <div class="meta">Contact: your-email@example.com (replace this address)</div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><div><div class="brand">🌍 WORLD NEWS <span>24</span></div><p data-en="Independent news website project. Always publish accurate, sourced and clearly dated information." data-hi="स्वतंत्र न्यूज़ वेबसाइट प्रोजेक्ट। हमेशा सही, स्रोत सहित और तारीख वाली जानकारी प्रकाशित करें।">Independent news website project. Always publish accurate, sourced and clearly dated information.</p></div><div>© <span id="year"></span> WORLD NEWS 24<br><span class="meta">About • Contact • Privacy Policy</span></div></div></footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><button class="close" id="closeModal">✕</button><div id="modalContent"></div></div></div>
+<script>
+  // EDIT THIS LIST to publish your own verified news.
+  // Add sourceName and sourceUrl for every real news story.
+  const news = [
+    {id:1,cat:"India",date:"Demo",image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",enTitle:"India news sample: add a verified headline here",hiTitle:"भारत समाचार नमूना: यहां सत्यापित शीर्षक लिखें",en:"Replace this demo summary with a short, factual summary in your own words.",hi:"इस डेमो सारांश की जगह अपने शब्दों में छोटी और तथ्यात्मक जानकारी लिखें।",sourceName:"Add source",sourceUrl:"#"},
+    {id:2,cat:"World",date:"Demo",image:"https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80",enTitle:"World news sample: explain the main development",hiTitle:"विश्व समाचार नमूना: मुख्य घटनाक्रम बताएं",en:"Write what happened, where it happened and why it matters. Include a reliable source.",hi:"क्या हुआ, कहां हुआ और यह क्यों महत्वपूर्ण है—लिखें। विश्वसनीय स्रोत जोड़ें।",sourceName:"Add source",sourceUrl:"#"},
+    {id:3,cat:"Technology",date:"Demo",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",enTitle:"Technology sample: explain a new innovation",hiTitle:"टेक्नोलॉजी नमूना: नए आविष्कार की जानकारी",en:"Add a verified technology update, its date and a link to the original report.",hi:"सत्यापित टेक्नोलॉजी अपडेट, उसकी तारीख और मूल रिपोर्ट का लिंक जोड़ें।",sourceName:"Add source",sourceUrl:"#"},
+    {id:4,cat:"Business",date:"Demo",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",enTitle:"Business sample: markets and economy update",hiTitle:"बिज़नेस नमूना: बाजार और अर्थव्यवस्था अपडेट",en:"Use accurate figures and mention the date and source for all financial information.",hi:"सभी आर्थिक आंकड़ों के साथ सही तारीख और स्रोत अवश्य लिखें।",sourceName:"Add source",sourceUrl:"#"},
+    {id:5,cat:"Sports",date:"Demo",image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80",enTitle:"Sports sample: match or tournament update",hiTitle:"खेल नमूना: मैच या टूर्नामेंट अपडेट",en:"Add the result, teams or players involved, date and official source.",hi:"परिणाम, टीम या खिलाड़ियों के नाम, तारीख और आधिकारिक स्रोत जोड़ें।",sourceName:"Add source",sourceUrl:"#"},
+    {id:6,cat:"Entertainment",date:"Demo",image:"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80",enTitle:"Entertainment sample: film and culture update",hiTitle:"मनोरंजन नमूना: फिल्म और संस्कृति अपडेट",en:"Add a confirmed entertainment update and link to its original source.",hi:"मनोरंजन से जुड़ी पुष्ट खबर और उसके मूल स्रोत का लिंक जोड़ें।",sourceName:"Add source",sourceUrl:"#"}
+  ];
+  // Correct the sports image URL with a known public image.
+  news[4].image = "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80";
+  let hindi = false, category = "All";
+  const grid = document.getElementById("newsGrid"), search = document.getElementById("search");
+  function render(){
+    const q=search.value.trim().toLowerCase();
+    const items=news.filter(n=>(category==="All"||n.cat===category) && [n.enTitle,n.hiTitle,n.en,n.hi,n.cat].join(" ").toLowerCase().includes(q));
+    grid.innerHTML=items.length?items.map(n=>`<article class="card"><div class="thumb"><img src="${n.image}" alt="" loading="lazy"></div><div class="card-body"><div class="category">${n.cat} • ${n.date}</div><h3>${hindi?n.hiTitle:n.enTitle}</h3><p>${hindi?n.hi:n.en}</p><a class="read" href="#" onclick="openStory(${n.id});return false">${hindi?"पूरी जानकारी पढ़ें →":"Read story →"}</a></div></article>`).join(""):`<div class="empty">${hindi?"कोई खबर नहीं मिली।":"No stories found."}</div>`;
+    document.getElementById("count").textContent=(hindi?"खबरें: ":"Stories: ")+items.length;
+  }
+  function openStory(id){
+    const n=news.find(x=>x.id===id);
+    document.getElementById("modalContent").innerHTML=`<div class="category">${n.cat} • ${n.date}</div><h2>${hindi?n.hiTitle:n.enTitle}</h2><p>${hindi?n.hi:n.en}</p><p class="meta">${hindi?"स्रोत: ":"Source: "}${n.sourceName}</p>${n.sourceUrl!=="#"&&n.sourceUrl?`<p><a class="read" href="${n.sourceUrl}" target="_blank" rel="noopener"> ${hindi?"मूल स्रोत खोलें →":"Open original source →"}</a></p>`:""}`;
+    document.getElementById("modal").classList.add("open");
+  }
+  document.getElementById("closeModal").onclick=()=>document.getElementById("modal").classList.remove("open");
+  document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")});
+  search.addEventListener("input",render);
+  document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));render()});
+  document.getElementById("langBtn").onclick=()=>{
+    hindi=!hindi;document.documentElement.lang=hindi?"hi":"en";document.getElementById("langBtn").textContent=hindi?"English":"हिन्दी";
+    document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[hindi?"hi":"en"]);
+    search.placeholder=hindi?"खबर खोजें":"Search news / खबर खोजें";
+    document.getElementById("tickerText").textContent=hindi?"WORLD NEWS 24 में आपका स्वागत है — नीचे दी गई सूची में सत्यापित खबरें जोड़ें।":"Welcome to WORLD NEWS 24 — add verified headlines in the news list below.";
+    render();
+  };
+  const now=new Date();document.getElementById("dateLine").textContent=now.toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("year").textContent=now.getFullYear();
+  render();
+</script>
+</body>
+</html>
