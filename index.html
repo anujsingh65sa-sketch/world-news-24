@@ -27,8 +27,29 @@
     @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-main{min-height:260px}.grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:540px){.grid{grid-template-columns:1fr}.topline{font-size:11px}.hero-main{padding:20px}.header-actions{width:100%}.header-actions button{flex:1}}
   </style>
+  <style>
+.breaking-news {
+  display: flex;
+  align-items: center;
+  background: #d90000;
+  color: white;
+  padding: 10px;
+  gap: 12px;
+  font-weight: bold;
+}
+.breaking-news strong {
+  white-space: nowrap;
+}
+.breaking-news marquee {
+  flex: 1;
+}
+</style>
 </head>
 <body>
+  <div class="breaking-news">
+  <strong>BREAKING NEWS</strong>
+  <marquee>Welcome to World News 24 – Latest News Updates</marquee>
+</div>
   <div class="topline"><span id="dateLine">Your trusted news destination</span><span>India • World • Breaking Updates</span></div>
   <header>
     <div><div class="brand">🌍 WORLD NEWS <span>24</span></div><div class="tagline" data-en="Your world, your news" data-hi="आपकी दुनिया, आपकी खबर">Your world, your news</div></div>
