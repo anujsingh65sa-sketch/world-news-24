@@ -70,44 +70,163 @@
   <footer><div class="footer-inner"><div><div class="brand">🌍 WORLD NEWS <span>24</span></div><p data-en="Independent news website project. Always publish accurate, sourced and clearly dated information." data-hi="स्वतंत्र न्यूज़ वेबसाइट प्रोजेक्ट। हमेशा सही, स्रोत सहित और तारीख वाली जानकारी प्रकाशित करें।">Independent news website project. Always publish accurate, sourced and clearly dated information.</p></div><div>© <span id="year"></span> WORLD NEWS 24<br><span class="meta">About • Contact • Privacy Policy</span></div></div></footer>
   <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><button class="close" id="closeModal">✕</button><div id="modalContent"></div></div></div>
 <script>
-  // EDIT THIS LIST to publish your own verified news.
-  // Add sourceName and sourceUrl for every real news story.
-  const news = [
-    {id:1,cat:"India",date:"Demo",image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",enTitle:"India news sample: add a verified headline here",hiTitle:"भारत समाचार नमूना: यहां सत्यापित शीर्षक लिखें",en:"Replace this demo summary with a short, factual summary in your own words.",hi:"इस डेमो सारांश की जगह अपने शब्दों में छोटी और तथ्यात्मक जानकारी लिखें।",sourceName:"Add source",sourceUrl:"#"},
-    {id:2,cat:"World",date:"Demo",image:"https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80",enTitle:"World news sample: explain the main development",hiTitle:"विश्व समाचार नमूना: मुख्य घटनाक्रम बताएं",en:"Write what happened, where it happened and why it matters. Include a reliable source.",hi:"क्या हुआ, कहां हुआ और यह क्यों महत्वपूर्ण है—लिखें। विश्वसनीय स्रोत जोड़ें।",sourceName:"Add source",sourceUrl:"#"},
-    {id:3,cat:"Technology",date:"Demo",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",enTitle:"Technology sample: explain a new innovation",hiTitle:"टेक्नोलॉजी नमूना: नए आविष्कार की जानकारी",en:"Add a verified technology update, its date and a link to the original report.",hi:"सत्यापित टेक्नोलॉजी अपडेट, उसकी तारीख और मूल रिपोर्ट का लिंक जोड़ें।",sourceName:"Add source",sourceUrl:"#"},
-    {id:4,cat:"Business",date:"Demo",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",enTitle:"Business sample: markets and economy update",hiTitle:"बिज़नेस नमूना: बाजार और अर्थव्यवस्था अपडेट",en:"Use accurate figures and mention the date and source for all financial information.",hi:"सभी आर्थिक आंकड़ों के साथ सही तारीख और स्रोत अवश्य लिखें।",sourceName:"Add source",sourceUrl:"#"},
-    {id:5,cat:"Sports",date:"Demo",image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80",enTitle:"Sports sample: match or tournament update",hiTitle:"खेल नमूना: मैच या टूर्नामेंट अपडेट",en:"Add the result, teams or players involved, date and official source.",hi:"परिणाम, टीम या खिलाड़ियों के नाम, तारीख और आधिकारिक स्रोत जोड़ें।",sourceName:"Add source",sourceUrl:"#"},
-    {id:6,cat:"Entertainment",date:"Demo",image:"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80",enTitle:"Entertainment sample: film and culture update",hiTitle:"मनोरंजन नमूना: फिल्म और संस्कृति अपडेट",en:"Add a confirmed entertainment update and link to its original source.",hi:"मनोरंजन से जुड़ी पुष्ट खबर और उसके मूल स्रोत का लिंक जोड़ें।",sourceName:"Add source",sourceUrl:"#"}
-  ];
-  // Correct the sports image URL with a known public image.
-  news[4].image = "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80";
-  let hindi = false, category = "All";
-  const grid = document.getElementById("newsGrid"), search = document.getElementById("search");
-  function render(){
-    const q=search.value.trim().toLowerCase();
-    const items=news.filter(n=>(category==="All"||n.cat===category) && [n.enTitle,n.hiTitle,n.en,n.hi,n.cat].join(" ").toLowerCase().includes(q));
-    grid.innerHTML=items.length?items.map(n=>`<article class="card"><div class="thumb"><img src="${n.image}" alt="" loading="lazy"></div><div class="card-body"><div class="category">${n.cat} • ${n.date}</div><h3>${hindi?n.hiTitle:n.enTitle}</h3><p>${hindi?n.hi:n.en}</p><a class="read" href="#" onclick="openStory(${n.id});return false">${hindi?"पूरी जानकारी पढ़ें →":"Read story →"}</a></div></article>`).join(""):`<div class="empty">${hindi?"कोई खबर नहीं मिली।":"No stories found."}</div>`;
-    document.getElementById("count").textContent=(hindi?"खबरें: ":"Stories: ")+items.length;
+  let hindi = false;
+let category = "All";
+let allNews = [];
+
+const grid = document.getElementById("newsGrid");
+const search = document.getElementById("search");
+
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href : "#";
+  } catch {
+    return "#";
   }
-  function openStory(id){
-    const n=news.find(x=>x.id===id);
-    document.getElementById("modalContent").innerHTML=`<div class="category">${n.cat} • ${n.date}</div><h2>${hindi?n.hiTitle:n.enTitle}</h2><p>${hindi?n.hi:n.en}</p><p class="meta">${hindi?"स्रोत: ":"Source: "}${n.sourceName}</p>${n.sourceUrl!=="#"&&n.sourceUrl?`<p><a class="read" href="${n.sourceUrl}" target="_blank" rel="noopener"> ${hindi?"मूल स्रोत खोलें →":"Open original source →"}</a></p>`:""}`;
-    document.getElementById("modal").classList.add("open");
+}
+
+function render() {
+  const language = hindi ? "hi" : "en";
+  const q = search.value.trim().toLowerCase();
+
+  const items = allNews.filter(n =>
+    n.language === language &&
+    (category === "All" || n.category === category) &&
+    [n.title, n.description, n.category, n.source]
+      .join(" ").toLowerCase().includes(q)
+  );
+
+  if (!items.length) {
+    grid.innerHTML =
+      `<div class="empty">${
+        hindi ? "अभी कोई खबर उपलब्ध नहीं है।"
+              : "No news available right now."
+      }</div>`;
+  } else {
+    grid.innerHTML = items.map(n => {
+      const link = safeURL(n.link);
+
+      return `
+        <article class="card">
+          <div class="card-body">
+            <div class="category">
+              ${escapeHTML(n.category)}
+            </div>
+            <h3>${escapeHTML(n.title)}</h3>
+            <p>${escapeHTML(n.description)}</p>
+            <div class="meta">
+              ${escapeHTML(n.source)} • ${escapeHTML(n.date)}
+            </div>
+            <a class="read"
+               href="${escapeHTML(link)}"
+               target="_blank"
+               rel="noopener noreferrer">
+              ${hindi ? "पूरी खबर पढ़ें →" : "Read Full News →"}
+            </a>
+          </div>
+        </article>
+      `;
+    }).join("");
   }
-  document.getElementById("closeModal").onclick=()=>document.getElementById("modal").classList.remove("open");
-  document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")});
-  search.addEventListener("input",render);
-  document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));render()});
-  document.getElementById("langBtn").onclick=()=>{
-    hindi=!hindi;document.documentElement.lang=hindi?"hi":"en";document.getElementById("langBtn").textContent=hindi?"English":"हिन्दी";
-    document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[hindi?"hi":"en"]);
-    search.placeholder=hindi?"खबर खोजें":"Search news / खबर खोजें";
-    document.getElementById("tickerText").textContent=hindi?"WORLD NEWS 24 में आपका स्वागत है — नीचे दी गई सूची में सत्यापित खबरें जोड़ें।":"Welcome to WORLD NEWS 24 — add verified headlines in the news list below.";
+
+  document.getElementById("count").textContent =
+    (hindi ? "कुल खबरें: " : "Total News: ") + items.length;
+}
+
+// Load automatic news from JSON
+async function loadNews() {
+  grid.innerHTML = `<div class="empty">Loading News...</div>`;
+
+  try {
+    const response = await fetch("./news.json?t=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("News file not found");
+    }
+
+    const data = await response.json();
+
+    allNews = Array.isArray(data) ? data : (data.news || []);
+
+    document.getElementById("tickerText").textContent =
+      hindi ? "ताजा खबरें पढ़ें - WORLD NEWS 24"
+            : "Latest updates - WORLD NEWS 24";
+
     render();
-  };
-  const now=new Date();document.getElementById("dateLine").textContent=now.toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("year").textContent=now.getFullYear();
+
+  } catch (error) {
+    grid.innerHTML =
+      `<div class="empty">
+        News load nahi ho payi. Please try again later.
+      </div>`;
+    console.error(error);
+  }
+}
+
+// Search news
+search.addEventListener("input", render);
+
+// Category filter
+document.getElementById("nav").addEventListener("click", e => {
+  const button = e.target.closest("button[data-cat]");
+  if (!button) return;
+
+  category = button.dataset.cat;
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.toggle("active", btn === button);
+  });
+
   render();
+});
+
+// Hindi / English button
+document.getElementById("langBtn").onclick = () => {
+  hindi = !hindi;
+
+  document.documentElement.lang = hindi ? "hi" : "en";
+
+  document.getElementById("langBtn").textContent =
+    hindi ? "English" : "हिन्दी";
+
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.dataset[hindi ? "hi" : "en"];
+  });
+
+  search.placeholder = hindi
+    ? "खबर खोजें"
+    : "Search news";
+
+  render();
+};
+
+// Date and year
+const now = new Date();
+
+document.getElementById("dateLine").textContent =
+  now.toLocaleDateString("en-IN", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+document.getElementById("year").textContent = now.getFullYear();
+
+// Start website
+loadNews();
 </script>
 </body>
 </html>
