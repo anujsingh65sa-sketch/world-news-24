@@ -44,6 +44,28 @@
   flex: 1;
 }
 </style>
+  <style>
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 15px;
+}
+
+.categories button {
+  background: #142b50;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.categories button:hover {
+  background: #e00000;
+}
+</style>
 </head>
 <body>
   <div class="breaking-news">
@@ -52,6 +74,14 @@
   <div id="newsGrid"></div>
 </section>
   <strong>BREAKING NEWS</strong>
+    <div class="categories">
+  <button onclick="filterNews('all')">All News</button>
+  <button onclick="filterNews('India')">India</button>
+  <button onclick="filterNews('World')">World</button>
+  <button onclick="filterNews('Technology')">Technology</button>
+  <button onclick="filterNews('Sports')">Sports</button>
+  <button onclick="filterNews('Business')">Business</button>
+</div>
   <marquee>Welcome to World News 24 – Latest News Updates</marquee>
 </div>
   <div class="topline"><span id="dateLine">Your trusted news destination</span><span>India • World • Breaking Updates</span></div>
