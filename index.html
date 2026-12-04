@@ -131,9 +131,8 @@ function render() {
 };
 
 const categoryKey = (n.category || "").toLowerCase();
-const image = safeURL(n.image) ||
-  fallbackImages[categoryKey] ||
-  fallbackImages.world;
+const image = (n.image ? safeURL(n.image) : "") ||
+  fallbackImages[categoryKey] || fallbackImages.world;
 
       return `
         <article class="card">
