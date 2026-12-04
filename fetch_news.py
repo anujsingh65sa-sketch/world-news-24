@@ -4,7 +4,6 @@ import html
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
 
 categories = {
     "India": "India news",
@@ -32,20 +31,45 @@ for language in ["en", "hi"]:
             request = urllib.request.Request(
                 url, headers={"User-Agent": "Mozilla/5.0"}
             )
+
             with urllib.request.urlopen(request, timeout=20) as response:
                 root = ET.fromstring(response.read())
 
             for item in root.findall(".//item")[:10]:
                 title = item.findtext("title", "")
-                description = item.findtext("description", "")
+                raw_description = item.findtext("description", "")
+                description = re.sub(
+                    r"<[^>]+>", " ", raw_description
+                )
+                description = html.unescape(description).strip()
+
                 link = item.findtext("link", "")
                 date = item.findtext("pubDate", "")
                 source = item.find("source")
 
-                description = re.sub(
-                    r"<[^>]+>", " ", description
-                )
-                description = html.unescape(description).strip()
+                image_url = ""
+
+                # Try to find an image supplied in the RSS feed
+                for element in item.iter():
+                    if element.tag.endswith(
+                        ("content", "thumbnail", "enclosure")
+                    ):
+                        candidate = element.attrib.get("url", "")
+                        if candidate.startswith("https://"):
+                            image_url = candidate
+                            break
+
+                # Try image inside RSS description
+                if not image_url:
+                    match = re.search(
+                        r'<img[^>]+src=["\']([^"\']+)',
+                        raw_description,
+                        re.IGNORECASE
+                    )
+                    if match:
+                        candidate = html.unescape(match.group(1))
+                        if candidate.startswith("https://"):
+                            image_url = candidate
 
                 news.append({
                     "category": category,
@@ -54,7 +78,8 @@ for language in ["en", "hi"]:
                     "description": description[:300],
                     "link": link,
                     "source": source.text if source is not None else "Google News",
-                    "date": date
+                    "date": date,
+                    "image": image_url
                 })
 
         except Exception as error:
