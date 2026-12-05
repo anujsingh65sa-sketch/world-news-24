@@ -120,8 +120,9 @@ for language in ["en", "hi"]:
                         candidate = html.unescape(match.group(1))
                         if candidate.startswith("https://"):
                             image_url = candidate
-                            if not image_url:
-    image_url = get_article_image(link)
+
+                if not image_url:
+                    image_url = get_article_image(link)
 
                 description = re.sub(
                     r"<[^>]+>", " ", raw_description
