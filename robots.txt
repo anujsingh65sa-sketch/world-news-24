@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
 
+Sitemap: https://anujsingh65sa-sketch.github.io/world-news-24/sitemap.xml
