@@ -18,6 +18,7 @@ news = []
 
 for language in ["en", "hi"]:
     for category, query in categories.items():
+
         params = {
             "q": query,
             "hl": "hi" if language == "hi" else "en-IN",
@@ -36,30 +37,26 @@ for language in ["en", "hi"]:
                 root = ET.fromstring(response.read())
 
             for item in root.findall(".//item")[:10]:
+
                 title = item.findtext("title", "")
                 raw_description = item.findtext("description", "")
-                description = re.sub(
-                    r"<[^>]+>", " ", raw_description
-                )
-                description = html.unescape(description).strip()
-
                 link = item.findtext("link", "")
                 date = item.findtext("pubDate", "")
                 source = item.find("source")
 
                 image_url = ""
 
-                # Try to find an image supplied in the RSS feed
+                # RSS se image URL lene ki koshish
                 for element in item.iter():
                     if element.tag.endswith(
-                        ("content", "thumbnail", "enclosure")
+                        ("thumbnail", "content", "enclosure")
                     ):
                         candidate = element.attrib.get("url", "")
                         if candidate.startswith("https://"):
                             image_url = candidate
                             break
 
-                # Try image inside RSS description
+                # Description ke andar image ho to use lena
                 if not image_url:
                     match = re.search(
                         r'<img[^>]+src=["\']([^"\']+)',
@@ -70,6 +67,11 @@ for language in ["en", "hi"]:
                         candidate = html.unescape(match.group(1))
                         if candidate.startswith("https://"):
                             image_url = candidate
+
+                description = re.sub(
+                    r"<[^>]+>", " ", raw_description
+                )
+                description = html.unescape(description).strip()
 
                 news.append({
                     "category": category,
