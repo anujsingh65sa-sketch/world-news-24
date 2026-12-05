@@ -256,5 +256,21 @@ loadNews();
   <a href="contact.html" style="color:white;margin:8px;">Contact Us</a>
   <a href="privacy.html" style="color:white;margin:8px;">Privacy Policy</a>
 </footer>
+  <script>
+function filterNews(category) {
+  const cards = document.querySelectorAll("#newsGrid .card");
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const selected = category.toLowerCase();
+
+    if (selected === "all" || text.includes(selected)) {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+</script>
 </body>
 </html>
