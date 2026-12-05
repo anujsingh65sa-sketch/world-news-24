@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://anujsingh65sa-sketch.github.io/world-news-24/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
   </url>
-
-  <url>
-    <loc>https://anujsingh65sa-sketch.github.io/world-news-24/about.html</loc>
-  </url>
-
-  <url>
-    <loc>https://anujsingh65sa-sketch.github.io/world-news-24/contact.html</loc>
-  </url>
-
-  <url>
-    <loc>https://anujsingh65sa-sketch.github.io/world-news-24/privacy.html</loc>
-  </url>
-
 </urlset>
