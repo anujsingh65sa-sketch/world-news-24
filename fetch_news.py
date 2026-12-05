@@ -41,7 +41,32 @@ categories = {
     "Sports": "sports news",
     "Entertainment": "entertainment news"
 }
+def get_article_image(url):
+    try:
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"}
+        )
 
+        with urllib.request.urlopen(request, timeout=8) as response:
+            page = response.read(500000).decode(
+                "utf-8", errors="ignore"
+            )
+
+        patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)'
+        ]
+
+        for pattern in patterns:
+            match = re.search(pattern, page, re.I)
+            if match:
+                return html.unescape(match.group(1))
+
+    except Exception:
+        pass
+
+    return ""
 news = []
 
 for language in ["en", "hi"]:
@@ -95,6 +120,8 @@ for language in ["en", "hi"]:
                         candidate = html.unescape(match.group(1))
                         if candidate.startswith("https://"):
                             image_url = candidate
+                            if not image_url:
+    image_url = get_article_image(link)
 
                 description = re.sub(
                     r"<[^>]+>", " ", raw_description
