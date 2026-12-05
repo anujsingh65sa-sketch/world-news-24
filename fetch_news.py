@@ -5,6 +5,34 @@ import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
 
+def get_article_image(link):
+    try:
+        request = urllib.request.Request(
+            link,
+            headers={"User-Agent": "Mozilla/5.0"}
+        )
+
+        with urllib.request.urlopen(request, timeout=8) as response:
+            page = response.read(500000).decode(
+                "utf-8", errors="ignore"
+            )
+
+        patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)'
+        ]
+
+        for pattern in patterns:
+            match = re.search(pattern, page, re.I)
+            if match:
+                image = html.unescape(match.group(1))
+                if image.startswith("https://"):
+                    return image
+
+    except Exception:
+        pass
+
+    return ""
 categories = {
     "India": "India news",
     "World": "World news",
